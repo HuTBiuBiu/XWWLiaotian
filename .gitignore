@@ -1,0 +1,19 @@
+# Secrets — never commit
+.streamlit/secrets.toml
+.env
+*.pem
+*.key
+
+# Runtime
+data/
+logs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Env / IDE
+.venv/
+.idea/
+.vscode/

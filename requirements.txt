@@ -1,0 +1,28 @@
+# Web UI
+streamlit>=1.68,<2.0
+
+# Data & validation
+SQLAlchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+psycopg[binary]>=3.2,<4.0
+pydantic>=2.10,<3.0
+
+# Auth
+argon2-cffi>=23.1
+
+# Document parsing
+pypdf>=5.0
+pdfplumber>=0.11
+python-docx>=1.1
+charset-normalizer>=3.3
+jieba>=0.42
+
+# LLM HTTP client
+httpx>=0.27,<1.0
+
+# Optional: semantic retrieval (pgvector). Keyword FTS works without it.
+# pgvector>=0.3
+
+# Tests & lint
+pytest>=8.0
+ruff>=0.6

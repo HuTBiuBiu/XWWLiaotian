@@ -1,0 +1,8 @@
+line-length = 100
+
+[lint]
+# 只启用与正确性相关的规则；BLE001 等风格规则与"全链路异常捕获"约束冲突，故不启用。
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+exclude = [".venv", "data", "logs"]

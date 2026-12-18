@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#6B8E9B"
+backgroundColor = "#FAFAF7"
+secondaryBackgroundColor = "#F0F3F1"
+textColor = "#2E3A3F"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+fileWatcherType = "auto"
