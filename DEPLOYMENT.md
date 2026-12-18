@@ -27,7 +27,7 @@ Python 版本建议 3.11+。核心依赖：Streamlit、SQLAlchemy 2.0、Alembic�
 1. 在 Neon 创建项目与数据库；从控制台复制连接串，填入 App Secrets。
 2. **Pooler 开关**：应用运行时使用带 `-pooler` 的连接地址（事务级连接池，适合短查询）；Alembic 迁移使用直连地址，避免连接模式冲突。
 3. 免费额度连接数有限：应用侧 `pool_size=5, max_overflow=5` 且 `pool_pre_ping=True`；连接失败由 UI 友好提示，不重试雪崩。
-4. 执行迁移：`alembic upgrade head`。迁移已包含全部表、`ENABLE ROW LEVEL SECURITY`、RLS 策略与 `chunks.search_vector` 的 GIN 索引，**新库无需手工执行 SQL**。
+4. **必须执行迁移**：`alembic upgrade head`。Streamlit Cloud **不会自动执行迁移**；请在本地/CI 使用与 App Secrets 中**完全相同**的 `DATABASE_URL` 执行。CI 的 `ci.yml` 会用 `postgres:16` 服务自动迁移，但那只是测试库，不等于生产 Neon 库。应用启动时若检测不到 `users` 表会显示友好提示并停止。迁移已包含全部表、`ENABLE ROW LEVEL SECURITY`、RLS 策略与 GIN 索引，**新库无需手工执行 SQL**。
 
 ## 4. API 配置
 

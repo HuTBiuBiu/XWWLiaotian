@@ -5,9 +5,10 @@ import streamlit as st
 
 from auth.provider import ensure_bootstrap_admin, gate, logout
 from auth.session import current_role
-from core.errors import friendly_message
+from core.errors import DatabaseError, friendly_message
 from core.logging import log
 from core.ui import db_session, get_config
+from db.engine import get_engine, is_initialized
 
 st.set_page_config(page_title="学生学情辅导", page_icon="📘", layout="wide")
 
@@ -31,11 +32,32 @@ def _display_backend() -> str:
         return "api"
 
 
+def _check_database() -> None:
+    """启动自检：连接或迁移缺失时给出明确指引，不抛出裸 ProgrammingError。"""
+    try:
+        get_engine()
+        if not is_initialized():
+            st.error(
+                "数据库尚未初始化：未找到 users 表。请在 Streamlit Cloud 使用的同一个 Neon 数据库上"
+                "执行 `alembic upgrade head`（Git 仓库推送后 CI 会自动执行；确认 CI 的 DATABASE_URL "
+                "与 App Secrets 中的是同一个库）。"
+            )
+            st.stop()
+    except DatabaseError as exc:
+        st.error(exc.friendly)
+        st.stop()
+    except Exception as exc:
+        st.error("无法连接数据库，请检查 App Secrets 中的 DATABASE_URL 与 Neon 连接白名单。")
+        log.warning("db check failed: %s %s", type(exc).__name__, str(exc)[:200])
+        st.stop()
+
+
 def main() -> None:
+    _check_database()
     try:
         ensure_bootstrap_admin()
     except Exception as exc:
-        log.warning("bootstrap failed: %s", type(exc).__name__)
+        log.warning("bootstrap failed: %s %s", type(exc).__name__, str(exc)[:200])
 
     if not gate():
         st.stop()
@@ -65,4 +87,4 @@ try:
     main()
 except Exception as exc:
     st.error(friendly_message(exc))
-    log.error("unhandled UI error: %s", type(exc).__name__)
+    log.error("unhandled UI error: %s %s", type(exc).__name__, str(exc)[:200])

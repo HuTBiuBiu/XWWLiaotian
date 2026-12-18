@@ -1,7 +1,7 @@
 """数据库引擎单例：优先用 Streamlit cache_resource，测试环境用模块级单例。"""
 from __future__ import annotations
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect
 
 from config.settings import DATABASE_URL
 from core.errors import DatabaseError
@@ -28,3 +28,15 @@ try:
         get_engine = st.cache_resource(show_spinner=False)(_create_engine)
 except Exception:  # 非 Streamlit 环境
     pass
+
+
+def table_names() -> set[str]:
+    """返回数据库中已存在的表名，用于启动自检。"""
+    engine = get_engine()
+    with engine.connect() as conn:
+        return set(inspect(conn).get_table_names())
+
+
+def is_initialized() -> bool:
+    """至少具备 users 表才视为已迁移。"""
+    return "users" in table_names()

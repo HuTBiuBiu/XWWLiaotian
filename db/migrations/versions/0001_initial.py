@@ -154,6 +154,7 @@ def upgrade() -> None:
     )
 
     # ---- RLS：共享语料（登录可读，admin 可写）----
+    # 完整写策略与 FORCE ROW LEVEL SECURITY 在 0002 迁移中统一处理。
     for table in ("documents", "chunks"):
         op.execute(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY")
         op.execute(

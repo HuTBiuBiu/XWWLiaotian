@@ -21,6 +21,11 @@ def _secret(name: str, default: str = "") -> str:
 
 
 DATABASE_URL = _secret("DATABASE_URL")
+
+# 应用运行角色：Neon 默认 owner 带 BYPASSRLS 会绕过 RLS，需用无该属性的普通角色。
+# 该角色由迁移 0003 创建并授权；设为 "none" 可关闭切换（仅调试用）。
+APP_ROLE = _secret("APP_ROLE", "app_user")
+
 BOOTSTRAP_ADMIN_USERNAME = _secret("BOOTSTRAP_ADMIN_USERNAME", "admin")
 BOOTSTRAP_ADMIN_PASSWORD_HASH = _secret("BOOTSTRAP_ADMIN_PASSWORD_HASH")
 SESSION_SECRET = _secret("SESSION_SECRET")

@@ -25,7 +25,7 @@ def ensure_bootstrap_admin() -> None:
                 audit_repo.write(db, "bootstrap_admin", detail={"username": BOOTSTRAP_ADMIN_USERNAME})
                 log.info("bootstrap admin created")
     except Exception as exc:
-        log.warning("bootstrap admin skip: %s", type(exc).__name__)
+        log.warning("bootstrap admin skip: %s %s", type(exc).__name__, str(exc)[:200])
 
 
 def login(username: str, password: str) -> bool:
